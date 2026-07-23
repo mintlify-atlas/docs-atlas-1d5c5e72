@@ -1,0 +1,58 @@
+---
+title: "La Comanda: Full-Stack Restaurant Management"
+sidebarTitle: "Introduction"
+description: "La Comanda is a role-based restaurant SaaS built with React, TypeScript, and Express — unifying table management, kitchen display, inventory, and staff control."
+---
+
+La Comanda is a full-stack Software-as-a-Service platform designed to streamline the day-to-day operations of modern restaurants. From the moment a guest sits down to the moment their order reaches the kitchen, La Comanda provides a unified digital workspace that eliminates paper tickets, disconnected spreadsheets, and the guesswork of manual coordination. It gives front-of-house, kitchen, and management staff a single, real-time source of truth — reducing order errors, accelerating table turnover, and giving owners clear visibility into how their venue is performing.
+
+## Key Features
+
+<CardGroup cols={2}>
+  <Card title="Dashboard Analytics" icon="chart-line">
+    A high-level management view that surfaces key operational metrics so owners and managers can monitor venue performance at a glance without digging through raw data.
+  </Card>
+  <Card title="Table View / Floor Plan" icon="table-layout">
+    An interactive floor-plan interface that lets front-of-house staff track table status, assign covers, and manage the dining room in real time.
+  </Card>
+  <Card title="Kitchen Display System" icon="utensils">
+    A live kitchen monitor that surfaces incoming orders to kitchen staff the moment they are placed, replacing printed tickets and reducing preparation delays.
+  </Card>
+  <Card title="Inventory Control" icon="boxes-stacked">
+    Track stock levels, flag low-inventory items, and maintain an accurate record of ingredients and supplies — all from within the same platform.
+  </Card>
+  <Card title="Staff Management" icon="users">
+    Manage your team's roles, access levels, and profiles from a dedicated staff control panel, keeping permissions consistent across the application.
+  </Card>
+  <Card title="System Settings" icon="gear">
+    Configure application-wide preferences, localization options, and integration settings through a centralized settings interface.
+  </Card>
+</CardGroup>
+
+## Tech Stack
+
+| Layer | Technology | Version |
+|---|---|---|
+| UI Framework | React | 19 |
+| Language | TypeScript | ~6.0 |
+| Build Tool | Vite | ^8.0 |
+| Styling | Tailwind CSS | ^3.4 |
+| Authentication | Clerk (`@clerk/clerk-react`) | ^5.61 |
+| Routing | react-router-dom | ^7.18 |
+| Internationalization | i18next + react-i18next | ^26.3 / ^17.0 |
+| Backend Runtime | Node.js + Express | ^5.2 |
+| ORM | Prisma | ^7.8 |
+| Database | MySQL | 8.0 |
+| Containerization | Docker Compose | 3.8 |
+
+<Note>
+  You do not need Node.js, MySQL, or any other runtime installed locally on your machine. Docker Compose encapsulates the entire stack — frontend, backend, and database — in isolated containers.
+</Note>
+
+## Who Should Use La Comanda
+
+La Comanda is built for restaurant operators, developers contributing to the platform, and technical stakeholders who need to understand its architecture. Whether you are a restaurant owner evaluating the system, an engineer onboarding to the codebase, or a team lead assessing the SaaS stack, this documentation covers everything from a five-minute local setup to a deep-dive into the application's structure.
+
+<Tip>
+  If you just want to see La Comanda running as quickly as possible, jump straight to the [Quickstart](/quickstart) guide — the full stack starts with a single command.
+</Tip>

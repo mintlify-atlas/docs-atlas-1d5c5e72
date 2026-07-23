@@ -1,47 +1,116 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get La Comanda Running Locally"
+sidebarTitle: "Quickstart"
+description: "Stand up the full La Comanda stack — frontend, API, and MySQL database — in under 10 minutes using Docker Compose."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+This guide is the fastest path to a fully running La Comanda instance on your local machine. Because the entire application — React frontend, Express backend, and MySQL database — is containerized with Docker Compose, you do not need to install Node.js, MySQL, or any other runtime directly on your system. Follow the steps below in order and you will have all three services running simultaneously from a single command.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
-
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+<Note>
+  **Prerequisites — make sure you have these before starting:**
+  - **Docker Desktop** (with the WSL2 backend enabled on Windows)
+  - **Git** — to clone the repository
+  - A free **Clerk account** at [clerk.com](https://clerk.com) — needed to generate the publishable API key used for authentication
+</Note>
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
+  <Step title="Install WSL2 on Windows (Windows users only)">
+    Docker Desktop on Windows requires WSL2 (Windows Subsystem for Linux) for optimal performance. Open **PowerShell as Administrator** and run:
 
     ```bash
-    npm install your-package
+    wsl --install
     ```
+
+    After the command completes, **restart your computer**. A terminal window configuring Ubuntu may appear on reboot — let it finish, then close it. macOS and Linux users can skip this step.
   </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+
+  <Step title="Install Docker Desktop">
+    Download and install Docker Desktop from the official page:
+
+    [https://www.docker.com/products/docker-desktop/](https://www.docker.com/products/docker-desktop/)
+
+    During installation on Windows, ensure the **"Use WSL 2 instead of Hyper-V"** checkbox is selected. Once installed, open Docker Desktop from your Start menu and wait until the whale icon in the bottom-left corner turns green and shows **"Engine Running"** before proceeding.
+  </Step>
+
+  <Step title="Clone the repository">
+    Open a terminal (PowerShell, Git Bash, or your system terminal) and run:
 
     ```bash
-    your-cli init
+    git clone https://github.com/JAQA20/Paradigmas-G3.git
+    cd Paradigmas-G3/Proyectos/LaComanda-SaaS-Azul
     ```
+
+    All subsequent commands in this guide should be run from inside the `LaComanda-SaaS-Azul` directory.
   </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+
+  <Step title="Configure your Clerk publishable key">
+    La Comanda uses Clerk for authentication. You need to provide your Clerk publishable key before the login screen will render. Create the environment file for the frontend:
 
     ```bash
-    your-cli start
+    # From the LaComanda-SaaS-Azul root directory
+    touch frontend/.env.local
+    ```
+
+    Open `frontend/.env.local` in any text editor and add the following line, replacing the placeholder with the key from your Clerk dashboard under **API Keys**:
+
+    ```bash
+    VITE_CLERK_PUBLISHABLE_KEY=your_clerk_key
+    ```
+
+    Save the file. Docker Compose will inject this variable into the frontend container at build time via the Vite environment system.
+
+    <Warning>
+      The Clerk publishable key **must be set** in `frontend/.env.local` before you run `docker compose up --build`. If the key is missing or incorrect, the login page will fail to initialize the Clerk provider and will not render.
+    </Warning>
+  </Step>
+
+  <Step title="Start all services with Docker Compose">
+    With Docker Desktop running in the background and your terminal inside `LaComanda-SaaS-Azul`, start the full stack:
+
+    ```bash
+    docker compose up --build
+    ```
+
+    The first run will take several minutes as Docker pulls the MySQL 8.0 image, installs Node.js dependencies for both the frontend and backend, and compiles the TypeScript source. Subsequent starts (without `--build`) are significantly faster.
+
+    Once all three containers are healthy you will see log output from all services:
+
+    | Service | Container name | Address |
+    |---|---|---|
+    | React + Vite frontend | `lacomanda_frontend` | `http://localhost:5173` |
+    | Express REST API | `lacomanda_backend` | `http://localhost:3000` |
+    | MySQL 8.0 database | `lacomanda_db` | `localhost:3306` (internal) |
+
+    <Tip>
+      To stop all services and **completely reset the database volume**, run:
+
+      ```bash
+      docker compose down -v
+      ```
+
+      The `-v` flag removes the named `mysql_data` volume, giving you a clean database state on the next `docker compose up --build`. Omit `-v` if you want to preserve your data between restarts.
+    </Tip>
+  </Step>
+
+  <Step title="Open the application">
+    Navigate to [http://localhost:5173](http://localhost:5173) in your browser. You will be presented with the La Comanda login screen powered by Clerk. Sign in with the credentials you configured in your Clerk dashboard to access the full application.
+
+    To verify the backend is healthy independently, visit [http://localhost:3000/api/health](http://localhost:3000/api/health) — it should return:
+
+    ```json
+    { "status": "ok", "timestamp": "2025-01-01T00:00:00.000Z" }
     ```
   </Step>
 </Steps>
 
-<Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
+## Port Reference
 
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
-</Tip>
+| Service | Port | Description |
+|---|---|---|
+| Frontend | 5173 | React + Vite dev server |
+| Backend API | 3000 | Express REST API |
+| MySQL | 3306 | Database (internal, also exposed for DB clients) |
+
+<Note>
+  If ports 3000, 3306, or 5173 are already occupied on your machine (e.g., by XAMPP, Laragon, or another Node server), stop those local services before running `docker compose up --build` so Docker can bind to those ports successfully.
+</Note>

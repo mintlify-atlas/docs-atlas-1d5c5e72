@@ -1,0 +1,83 @@
+---
+title: "Table View — Floor Plan & Status Monitor"
+sidebarTitle: "Table View"
+description: "Monitor your restaurant's floor plan in real time — see which tables are occupied, available, or pending billing, and manage orders from the table grid."
+---
+
+Table View is the waitstaff home screen, accessible at `/tables`. It renders a live grid of every table in the **Main Dining Room**, colour-coded by occupancy status, so staff can instantly see where diners need attention, which tables are ready to seat, and which are waiting for the bill — all without leaving the floor.
+
+## Table Statuses
+
+Every card carries a coloured status strip along its top edge and a matching badge label.
+
+<CardGroup cols={2}>
+  <Card title="Occupied" icon="chair">
+    **Blue / primary colour.** The table has active diners. The card shows elapsed time since seating, the most recent activity note, and the running bill total. The action button reads **View Order**.
+  </Card>
+  <Card title="Available" icon="check-circle">
+    **Green.** The table is clean and ready for new guests. Elapsed time shows `Ready` or `Cleaned`. The action button reads **Open Order** to start a new ticket.
+  </Card>
+  <Card title="Pending Billing" icon="receipt">
+    **Sky / light-blue.** Diners have requested the bill. Last activity shows `Bill requested`. Staff can open the order to process payment.
+  </Card>
+  <Card title="Filter Badges" icon="filter">
+    A pill at the top of the grid displays **X Free** (green dot) and **X Busy** (primary dot) counts side by side, giving a one-glance floor summary — for example, **12 Free · 8 Busy**.
+  </Card>
+</CardGroup>
+
+## Table Card Anatomy
+
+Each card in the grid exposes the following information:
+
+<CardGroup cols={2}>
+  <Card title="Header row" icon="table">
+    Status badge (e.g. `OCCUPIED`), table number in monospace font (e.g. **Table 08**), diner count (e.g. `4 Diners`), and elapsed time (e.g. `42m`) displayed in the primary accent colour.
+  </Card>
+  <Card title="Activity panel" icon="history">
+    A shaded inset block showing two rows: **Last activity** (e.g. `Drinks served`, `Mains ordering`, `Bill requested`, `Desserts served`) and **Current Total** in monospace (e.g. `$124.50`).
+  </Card>
+</CardGroup>
+
+### Example cards from the live grid
+
+| Table | Status | Diners | Elapsed | Total | Last Activity |
+|---|---|---|---|---|---|
+| 08 | Occupied | 4 | 42m | $124.50 | Drinks served |
+| 12 | Available | 6 | Ready | $0.00 | No active order |
+| 03 | Pending Billing | 2 | 1h 15m | $78.20 | Bill requested |
+| 21 | Occupied | 5 | 18m | $45.00 | Mains ordering |
+| 11 | Occupied | 2 | 2h 05m | $212.00 | Desserts served |
+| 01 | Occupied | 3 | 5m | $0.00 | Water served |
+
+### Action buttons
+
+- **View Order** — shown on occupied and pending-billing tables. Opens the order detail panel for that table.
+- **Open Order** — shown on available tables. Creates a new order ticket and switches the table status to Occupied.
+
+## Floating Status Bar
+
+A translucent footer bar is pinned to the bottom of the viewport, always visible regardless of scroll position. It shows live aggregate numbers for the current shift:
+
+| Stat | Example value |
+|---|---|
+| Active Tables | 14 / 26 |
+| Average Stay | 54 Min |
+| Kitchen Orders | 9 Active |
+
+Two action buttons sit on the right side of the bar:
+
+- **Report Issue** — opens a form to log a floor incident or maintenance request.
+- **Shift Summary** — generates a printable or shareable shift report.
+
+<Info>
+  The status bar's background uses a backdrop blur effect, keeping it legible even when a busy table grid scrolls beneath it.
+</Info>
+
+## Access
+
+| Role | Can access Table View |
+|---|---|
+| Admin | ✅ |
+| Manager | ✅ |
+| Waitstaff | ✅ (home screen) |
+| Kitchen | ❌ |

@@ -1,0 +1,69 @@
+---
+title: "Analytics Dashboard — La Comanda"
+sidebarTitle: "Dashboard"
+description: "The La Comanda Dashboard shows today's sales totals, table load, inventory alerts, and staff performance with a peak-hour volume chart."
+---
+
+The Dashboard is the Admin / Manager home screen, reachable at `/dashboard` after login. It consolidates the most critical operational metrics into a single view — live revenue, table occupancy, stock warnings, and fulfillment speed — so managers can make informed decisions at a glance without navigating to other modules.
+
+<Note>
+  The Dashboard is restricted to **Admin** and **Manager** roles. Waitstaff and Kitchen staff are redirected to their respective home screens upon login.
+</Note>
+
+## KPI Cards
+
+Four stat cards appear at the top of the Dashboard, each updating in real time from the point-of-sale feed.
+
+<CardGroup cols={2}>
+  <Card title="Total Sales Today" icon="payments">
+    Displays the cumulative daily revenue in the configured currency (e.g. **$4,285.50**). A green **+12%** trending indicator compares the current figure against the same period yesterday.
+  </Card>
+  <Card title="Active Tables" icon="table-restaurant">
+    Shows occupied tables vs. total capacity (e.g. **24 / 28**). A blue **85% LOAD** badge gives an instant occupancy-rate snapshot without manual arithmetic.
+  </Card>
+  <Card title="Inventory Alerts" icon="warning">
+    Highlights the count of ingredients currently below their reorder threshold (e.g. **07 Items Low**). A red left border and **View All** link let managers jump straight to the Inventory module.
+  </Card>
+  <Card title="Avg. Fulfillment" icon="timer">
+    Reports the average order fulfillment time in minutes (e.g. **18 mins**). A purple **Fast** indicator confirms kitchen throughput is within the target window.
+  </Card>
+</CardGroup>
+
+## Peak Hour Volume Chart
+
+The chart panel occupies the left two-thirds of the second row and visualises hourly order traffic across all dining sections.
+
+- **X-axis** time labels run from **12:00** through **14:00**, **16:00**, **18:00**, **20:00**, **22:00**, to **00:00**.
+- Each bar represents relative order volume for that hour. The tallest bar is highlighted in the primary brand colour and labelled **Peak**.
+- A **time range selector** (top-right of the panel) lets managers switch between **Last 24 Hours** and **Last 7 Days** to spot daily patterns vs. weekly trends.
+
+```
+Time range options:
+  • Last 24 Hours  (default)
+  • Last 7 Days
+```
+
+<Info>
+  The peak bar label appears as a floating tooltip above the highlighted column. Hovering any other bar shows a faint primary tint, making it easy to compare relative heights.
+</Info>
+
+## Top Performers
+
+The right-side panel ranks front-of-house staff by revenue generated during the selected period.
+
+Each leaderboard entry contains:
+
+| Field | Example |
+|---|---|
+| Staff photo | Circular avatar |
+| Name | Marco Rossi |
+| Revenue generated | $1.2k |
+| Performance bar | 88% (filled progress track) |
+
+The three default entries sourced from the live shift are **Marco Rossi** ($1.2k · 88%), **Elena Vance** ($940 · 72%), and **Julian S.** ($810 · 64%). A **View All Staff Insights** button at the bottom of the panel links to the full Staff Control module.
+
+## Navigation
+
+| Sidebar label | Route | Visible to |
+|---|---|---|
+| Dashboard | `/dashboard` | Admin, Manager |

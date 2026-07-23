@@ -1,0 +1,98 @@
+{
+  "projectType": "saas",
+  "projectName": "La Comanda",
+  "projectDescription": "A full-stack restaurant management SaaS platform with role-based views for waitstaff, kitchen staff, and administrators — covering table management, kitchen display, inventory, and staff control.",
+  "theme": "almond",
+  "primaryColor": "#094cb2",
+  "lightColor": "#d9e2ff",
+  "darkColor": "#001946",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "architecture"
+            ]
+          },
+          {
+            "group": "Deployment",
+            "pages": [
+              "deployment/docker",
+              "deployment/environment"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "User Guide",
+        "groups": [
+          {
+            "group": "Authentication",
+            "pages": [
+              "guide/login",
+              "guide/roles-permissions"
+            ]
+          },
+          {
+            "group": "Core Modules",
+            "pages": [
+              "guide/dashboard",
+              "guide/table-view",
+              "guide/kitchen-monitor",
+              "guide/inventory",
+              "guide/staff-control",
+              "guide/settings"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Developer Reference",
+        "groups": [
+          {
+            "group": "Frontend",
+            "pages": [
+              "reference/frontend-overview",
+              "reference/components",
+              "reference/i18n"
+            ]
+          },
+          {
+            "group": "Backend & Data",
+            "pages": [
+              "reference/backend-api",
+              "reference/data-models"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Role-based login for Admin, Waitstaff, Kitchen, and Barista stations",
+    "Real-time table floor plan with status tracking (Occupied, Available, Pending Billing)",
+    "Kitchen Display System (KDS) with urgency color-coding and allergy alerts",
+    "Inventory control with low-stock alerts and smart restock recommendations",
+    "Staff management with real-time online/offline presence and performance tracking",
+    "Analytics dashboard with peak-hour volume chart and top-performer leaderboard",
+    "System settings for restaurant profile, financials, language, and security",
+    "Clerk-based authentication with protected routes",
+    "Multilingual support (English and Spanish) via i18next",
+    "Dockerized deployment with frontend (Vite/React), backend (Express), and MySQL"
+  ],
+  "publicApiSurface": [
+    "GET / — Welcome message",
+    "GET /api/health — Server health check",
+    "React routes: /, /dashboard, /tables, /kitchen, /inventory, /staff, /settings, /403",
+    "Sidebar navigation: Dashboard, Table View, Kitchen Monitor, Inventory, Staff Control, Settings",
+    "TypeScript interfaces: Table, KitchenTicket, TicketItem, Product, User, KitchenStats",
+    "App state handlers: handleLogin, handleLogout, handleUpdateTable, handleCompleteTicket, handleAddProduct",
+    "Clerk hooks: useAuth (signOut), SignedIn, SignedOut, RedirectToSignIn",
+    "i18n namespaces: sidebar, header, login, dashboard, tables, kitchen, inventory, staff, settings, error403"
+  ]
+}

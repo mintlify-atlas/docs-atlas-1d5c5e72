@@ -1,0 +1,101 @@
+---
+title: "Logging In to La Comanda"
+sidebarTitle: "Login"
+description: "How to authenticate with La Comanda — select your station (Admin, Waitstaff, Kitchen, or Barista) and sign in through Clerk to reach your role's dashboard."
+---
+
+La Comanda uses [Clerk](https://clerk.com) as its identity provider. When you visit the root route `/`, the application renders the **La Comanda** login page — branded with the "Restaurant Management Suite" subtitle — where you select your station and complete sign-in. On successful authentication Clerk issues a session and react-router-dom redirects you straight to your role's dashboard. No credentials are ever stored by La Comanda itself.
+
+## Station Selection
+
+Before entering your credentials you must choose which station you are signing in to. There are four station toggles on the login page:
+
+| Station | Who uses it |
+|---|---|
+| **ADMIN** | Restaurant managers who need full access to all modules |
+| **WAITSTAFF** | Front-of-house staff managing tables and orders |
+| **KITCHEN** | Line cooks and chefs working the Kitchen Display System (KDS) |
+| **BARISTA** | Bar and coffee station staff |
+
+Each selection maps to a different dashboard view after authentication. Picking the wrong station before signing in will route you to the wrong interface.
+
+## Authentication Flow
+
+<Steps>
+  <Step title="Open the application">
+    Navigate to `http://localhost:5173` in your browser (or your production deployment URL). The root path `/` always renders the login page.
+  </Step>
+  <Step title="Identify the La Comanda login page">
+    You will see the La Comanda logo, the heading **La Comanda**, and the subtitle **Restaurant Management Suite**. Below that is the Clerk-powered sign-in card.
+  </Step>
+  <Step title="Select your station">
+    Choose your station from the **SELECT YOUR STATION** toggles: **ADMIN**, **WAITSTAFF**, **KITCHEN**, or **BARISTA**. This selection determines which dashboard you land on after authentication.
+  </Step>
+  <Step title="Enter your credentials">
+    Type your **USERNAME** and **PASSWORD** into the Clerk sign-in form. Credentials are managed entirely by Clerk — La Comanda has no access to raw passwords.
+  </Step>
+  <Step title="Click ACCESS TERMINAL">
+    Submit the form. Clerk validates your credentials, establishes a session, and react-router-dom redirects you to `/dashboard` (or the appropriate station view) via the `fallbackRedirectUrl="/dashboard"` prop set on the `<SignIn />` component.
+  </Step>
+</Steps>
+
+## Protected Routes
+
+Every route in La Comanda except `/` is wrapped in a `ProtectedRoute` component defined in `App.tsx`. If you attempt to access any protected URL without an active Clerk session, the component renders `<RedirectToSignIn />` which bounces you back to the Clerk-hosted sign-in page automatically.
+
+```tsx
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <>
+      <SignedIn>{children}</SignedIn>
+      <SignedOut>
+        <RedirectToSignIn />
+      </SignedOut>
+    </>
+  );
+};
+```
+
+The full route table in `App.tsx` wraps every protected page with this component:
+
+| Route | Protected |
+|---|---|
+| `/` | No — public login page |
+| `/dashboard` | Yes |
+| `/tables` | Yes |
+| `/kitchen` | Yes |
+| `/inventory` | Yes |
+| `/staff` | Yes |
+| `/settings` | Yes |
+| `/403` | Yes |
+
+## Access Denied (403)
+
+If an authenticated user navigates to a module their role does not permit, La Comanda redirects them to `/403`. The **Restricted Access** page displays:
+
+- **Network Status** — shows `Error: 403 Forbidden`
+- **System ID / User ID** — a reference identifier for the session
+- **Access Layer** — shows `Level: Admin Only` for admin-only modules
+
+The page offers two actions: **Return to Dashboard** (navigates to `/dashboard`) and **Request Permission** (intended for contacting your administrator for a role elevation).
+
+<Note>
+  If you believe you have been redirected to `/403` in error, contact your restaurant administrator and ask for a role elevation. Do not attempt to navigate directly to a restricted URL — the route guard will redirect you back.
+</Note>
+
+## Signing Out
+
+The **Logout** button is always visible at the bottom of the sidebar. Clicking it calls `signOut()` from Clerk's `useAuth()` hook, which immediately invalidates the session and returns you to the login page.
+
+```tsx
+const { signOut } = useAuth();
+
+// Sidebar logout button
+<button onClick={() => signOut()}>
+  Logout
+</button>
+```
+
+<Note>
+  Clerk handles all credential storage and session management. La Comanda never stores, hashes, or has access to your password at any point. To reset your password, use the **FORGOT?** link on the Clerk sign-in card.
+</Note>

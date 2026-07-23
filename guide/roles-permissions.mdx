@@ -1,0 +1,74 @@
+---
+title: "Roles and Permissions in La Comanda"
+sidebarTitle: "Roles"
+description: "La Comanda uses four roles — Manager, Waiter, Executive Chef, and Barista — each with access to specific modules and actions in the platform."
+---
+
+La Comanda is a role-based platform. Every staff member signs in to their designated station — Admin, Waitstaff, Kitchen, or Barista — and is routed to the view that matches their responsibilities. The sidebar renders only the navigation items that belong to the active role, so each user sees a focused, clutter-free interface. Attempting to visit a module outside your role's scope triggers the **Restricted Access** (403) page.
+
+## Role Overview
+
+<CardGroup cols={2}>
+  <Card title="Admin (Manager)" icon="shield-halved">
+    Full access to every module in the platform. Admins can view the live Dashboard, manage the dining room in Table View, monitor kitchen tickets, control Inventory levels, manage staff via Staff Control, and configure the system through Settings.
+  </Card>
+  <Card title="Waitstaff (Waiter)" icon="utensils">
+    Scoped to front-of-house operations. Waitstaff can access Table View to monitor the dining room floor plan, manage active tables, and coordinate order handoffs. They do not have access to back-of-house or administrative modules.
+  </Card>
+  <Card title="Kitchen (Executive Chef)" icon="fire-burner">
+    Focused entirely on the Kitchen Display System (KDS). Kitchen staff see the Kitchen Monitor, where incoming tickets are displayed, prioritized, and marked as preparing or ready. They have no access to the dining room or administrative modules.
+  </Card>
+  <Card title="Barista" icon="mug-hot">
+    A dedicated station role for bar and coffee service. Baristers select the Barista toggle on the login page and are routed to their station-specific view. This role is isolated from both the kitchen and dining room management screens.
+  </Card>
+</CardGroup>
+
+## Sidebar Navigation by Role
+
+The sidebar is the primary navigation surface in La Comanda. The table below shows which modules each role can access. Modules marked **—** are not reachable from that role's sidebar and are enforced at the route level.
+
+| Module | Admin | Waitstaff | Kitchen | Barista |
+|---|:---:|:---:|:---:|:---:|
+| Dashboard | ✓ | — | — | — |
+| Table View | ✓ | ✓ | — | — |
+| Kitchen Monitor | ✓ | — | ✓ | — |
+| Inventory | ✓ | — | — | — |
+| Staff Control | ✓ | — | — | — |
+| Settings | ✓ | — | — | — |
+
+All roles have access to the **Logout** button at the bottom of the sidebar, which calls `signOut()` from Clerk's `useAuth()` hook and ends the session immediately.
+
+## Access Denied Behavior
+
+If a user navigates directly to a URL for a module they are not permitted to access — for example, a Waiter typing `/inventory` into the address bar — La Comanda renders the `/403` **Restricted Access** page. The page displays the HTTP 403 status, a System ID, the current User ID, and the Access Layer level required (`Level: Admin Only` for admin-only routes).
+
+To resolve a permissions error, contact your restaurant administrator and request a **role elevation**. Do not attempt to bypass the route guard; the `ProtectedRoute` component will intercept unauthorized requests and redirect you before any data is loaded.
+
+## Staff Roles in the System
+
+Within the **Staff Control** module, administrators manage team members who appear in the staff table. Each user record in the system carries one of three internal role values. The `User` interface used throughout the frontend is:
+
+```ts
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  role: "MANAGER" | "WAITER" | "KITCHEN";
+  status: "online" | "offline";
+  initials: string;
+}
+```
+
+These role values map to the display labels shown in the Staff Control table:
+
+| Internal Role Value | Display Label |
+|---|---|
+| `MANAGER` | Manager |
+| `WAITER` | Waiter |
+| `KITCHEN` | Executive Chef |
+
+Staff Control provides filter tabs — **All**, **Managers**, **Waiters**, **Chefs** — that correspond to these three role values, making it easy for administrators to audit team composition and shift readiness.
+
+<Info>
+  Role enforcement is applied at the route level via the `ProtectedRoute` component in `App.tsx`, backed by Clerk session state. Client-side navigation guards and the Clerk `<SignedIn>` / `<SignedOut>` primitives ensure that unauthenticated users are redirected to sign-in and that authenticated users only access routes their session permits. There is no separate role-claims middleware — access control is enforced by combining station selection at login with route-level protection.
+</Info>
