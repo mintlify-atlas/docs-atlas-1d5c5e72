@@ -84,16 +84,20 @@ When the active language is Spanish this renders `"Ventas Totales Hoy"`; when En
 
 ## Switching Language
 
-Users change the interface language from the **Settings** page under **System Preferences → Interface Language**. The settings UI offers two radio-style options (`English` / `Español`) that call `i18n.changeLanguage()` directly. The change takes effect immediately across every mounted component without a page reload, because react-i18next subscribes all `useTranslation` consumers to i18n instance events.
+Users change the interface language from the **Settings** page under **System Preferences → Interface Language**. The settings UI renders two styled `<button>` elements (`English` / `Español`) that call `i18n.changeLanguage()` on click and highlight the active locale by comparing against `i18n.language`. The change takes effect immediately across every mounted component without a page reload, because react-i18next subscribes all `useTranslation` consumers to i18n instance events.
 
 ```tsx
 const { t, i18n } = useTranslation();
 
-// Switch to Spanish
-i18n.changeLanguage('es');
-
 // Switch to English
-i18n.changeLanguage('en');
+<button onClick={() => i18n.changeLanguage('en')}>
+  {t('settings.english')}
+</button>
+
+// Switch to Spanish
+<button onClick={() => i18n.changeLanguage('es')}>
+  {t('settings.spanish')}
+</button>
 ```
 
 <Note>

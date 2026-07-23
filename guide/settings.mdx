@@ -1,5 +1,5 @@
 ---
-title: "System Settings — Restaurant Configuration"
+title: "System Settings — La Comanda Restaurant Configuration"
 sidebarTitle: "Settings"
 description: "Configure La Comanda's restaurant profile, operational parameters, system preferences, and security credentials from the Settings module."
 ---
@@ -78,7 +78,7 @@ Two segmented buttons let you switch the application language instantly:
 - **Español** — activates the `es` locale.
 
 <Tip>
-  Switching the Interface Language takes effect immediately across all UI labels, menu items, and page titles using **i18next** — no page reload required. This means kitchen staff and waitstaff on other sessions will see updated labels the next time their view refreshes.
+  Switching the Interface Language calls `i18n.changeLanguage()` under the hood and takes effect immediately across all UI labels, menu items, and page titles — no page reload required. This means kitchen staff and waitstaff on other sessions will see updated labels the next time their view refreshes.
 </Tip>
 
 ### Alert Notifications
@@ -111,7 +111,7 @@ The **Security & Access** section contains the password change form.
 
 A floating **Save All Changes** button is pinned to the bottom-right corner of the viewport. It persists across all sections as you scroll, ensuring profile, operational, and language changes are committed together in a single API call.
 
-```
+```text
 Floating action:
   [ 💾  Save All Changes ]
 ```

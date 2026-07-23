@@ -1,14 +1,14 @@
 ---
-title: "Logging In to La Comanda"
+title: "Signing In to La Comanda with Clerk Authentication"
 sidebarTitle: "Login"
-description: "How to authenticate with La Comanda — select your station (Admin, Waitstaff, Kitchen, or Barista) and sign in through Clerk to reach your role's dashboard."
+description: "How to sign in to La Comanda — choose your station (Admin, Waitstaff, Kitchen, or Barista) and authenticate via Clerk to access your dashboard."
 ---
 
-La Comanda uses [Clerk](https://clerk.com) as its identity provider. When you visit the root route `/`, the application renders the **La Comanda** login page — branded with the "Restaurant Management Suite" subtitle — where you select your station and complete sign-in. On successful authentication Clerk issues a session and react-router-dom redirects you straight to your role's dashboard. No credentials are ever stored by La Comanda itself.
+La Comanda uses [Clerk](https://clerk.com) as its identity provider. When you visit the root route `/`, the application renders the **La Comanda** login page — branded with the **Restaurant Management Suite** subtitle — and presents the Clerk-powered sign-in card. On successful authentication, Clerk issues a session and `react-router-dom` redirects you to `/dashboard` via the `fallbackRedirectUrl` prop. No credentials are ever stored by La Comanda itself.
 
-## Station Selection
+## Station Roles
 
-Before entering your credentials you must choose which station you are signing in to. There are four station toggles on the login page:
+La Comanda staff sign in to one of four designated stations. Your station determines which dashboard view and navigation modules you can access after authentication:
 
 | Station | Who uses it |
 |---|---|
@@ -17,7 +17,7 @@ Before entering your credentials you must choose which station you are signing i
 | **KITCHEN** | Line cooks and chefs working the Kitchen Display System (KDS) |
 | **BARISTA** | Bar and coffee station staff |
 
-Each selection maps to a different dashboard view after authentication. Picking the wrong station before signing in will route you to the wrong interface.
+Your station role is configured in Clerk by your administrator before your first login. Picking the wrong station or having the wrong role assigned will result in a restricted view after sign-in.
 
 ## Authentication Flow
 
@@ -28,14 +28,11 @@ Each selection maps to a different dashboard view after authentication. Picking 
   <Step title="Identify the La Comanda login page">
     You will see the La Comanda logo, the heading **La Comanda**, and the subtitle **Restaurant Management Suite**. Below that is the Clerk-powered sign-in card.
   </Step>
-  <Step title="Select your station">
-    Choose your station from the **SELECT YOUR STATION** toggles: **ADMIN**, **WAITSTAFF**, **KITCHEN**, or **BARISTA**. This selection determines which dashboard you land on after authentication.
-  </Step>
   <Step title="Enter your credentials">
-    Type your **USERNAME** and **PASSWORD** into the Clerk sign-in form. Credentials are managed entirely by Clerk — La Comanda has no access to raw passwords.
+    Type your credentials into the Clerk sign-in card. Credentials are managed entirely by Clerk — La Comanda has no access to raw passwords.
   </Step>
-  <Step title="Click ACCESS TERMINAL">
-    Submit the form. Clerk validates your credentials, establishes a session, and react-router-dom redirects you to `/dashboard` (or the appropriate station view) via the `fallbackRedirectUrl="/dashboard"` prop set on the `<SignIn />` component.
+  <Step title="Submit the form">
+    Submit the form. Clerk validates your credentials, establishes a session, and `react-router-dom` redirects you to `/dashboard` via the `fallbackRedirectUrl="/dashboard"` prop set on the `<SignIn />` component.
   </Step>
 </Steps>
 
@@ -97,5 +94,5 @@ const { signOut } = useAuth();
 ```
 
 <Note>
-  Clerk handles all credential storage and session management. La Comanda never stores, hashes, or has access to your password at any point. To reset your password, use the **FORGOT?** link on the Clerk sign-in card.
+  Clerk handles all credential storage and session management. La Comanda never stores, hashes, or has access to your password at any point. To reset your password, use the **Forgot password?** link on the Clerk sign-in card.
 </Note>

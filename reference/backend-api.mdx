@@ -18,7 +18,7 @@ The frontend Vite dev server (`http://localhost:5173`) communicates with the bac
 
 ## Configuration
 
-CORS is enabled globally so that the frontend origin can call the API without browser restrictions. JSON body parsing is also wired in as a top-level middleware, making request bodies available on `req.body` for all routes.
+CORS is enabled globally so that the frontend origin can call the API without browser restrictions. JSON body parsing is also wired in as a top-level middleware, making request bodies available on `req.body` for all routes. The complete `src/index.ts` bootstrap is:
 
 ```typescript
 import express from 'express';
@@ -29,9 +29,21 @@ const port = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+app.get('/', (req, res) => {
+  res.json({ message: 'Welcome to La Comanda API' });
+});
+
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+});
+
+app.listen(port, () => {
+  console.log(`Server is running on port ${port}`);
+});
 ```
 
-The full bootstrap also loads `dotenv` (declared as a production dependency) so that a `.env` file in the backend root can supply `PORT` and `DATABASE_URL` without modifying Docker Compose. The compiled output target is `ES2022` with strict TypeScript checks enabled (`tsconfig.json` → `"strict": true`).
+`dotenv` is declared as a production dependency so that a `.env` file in the backend root can supply `PORT` and `DATABASE_URL` without modifying Docker Compose. The TypeScript compiler targets `ES2022` with strict checks enabled (`tsconfig.json` `"strict": true`).
 
 ## Endpoints
 

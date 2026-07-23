@@ -1,7 +1,7 @@
 ---
 title: "Data Models — La Comanda TypeScript Interfaces"
 sidebarTitle: "Data Models"
-description: "TypeScript interfaces for all core La Comanda entities — Table, KitchenTicket, Product, User, and KitchenStats — with field-level documentation."
+description: "TypeScript interfaces for all core La Comanda entities — Table, KitchenTicket, TicketItem, Product, User, and KitchenStats — with field-level docs."
 ---
 
 La Comanda's data shapes are defined as TypeScript interfaces in `src/types/index.ts` (LaComanda-SaaS). These same shapes drive state management, component props, and will map to database tables as the backend grows. Every interface is exported so that any page, component, or utility can import only what it needs — keeping the type dependency graph explicit and tree-shakeable.
